@@ -1,0 +1,498 @@
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(180deg, #87ceeb 0%, #e8f5e9 100%);
+  position: relative;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+/* Enhanced Jungle background elements for games */
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 10%, rgba(76, 175, 80, 0.2) 0px, transparent 60px),
+    radial-gradient(circle at 90% 20%, rgba(139, 195, 74, 0.2) 0px, transparent 60px),
+    radial-gradient(circle at 30% 80%, rgba(45, 90, 39, 0.2) 0px, transparent 60px);
+  pointer-events: none;
+  animation: floatBackground 20s ease-in-out infinite;
+}
+
+@keyframes floatBackground {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+.home-link {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--jungle-green);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.home-link:hover {
+  color: var(--bright-green);
+  transform: scale(1.1);
+}
+
+.game-button {
+  padding: 1.5rem 3rem;
+  margin: 1rem;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(145deg, var(--leaf-green), var(--bright-green));
+  color: white;
+  cursor: pointer;
+  box-shadow: var(--button-shadow);
+  transition: all 0.3s ease;
+  border: 4px solid var(--jungle-green);
+  text-transform: uppercase;
+  font-weight: 600;
+  min-width: 150px;
+}
+
+.game-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 0 var(--jungle-green);
+  background: linear-gradient(145deg, var(--bright-green), var(--leaf-green));
+}
+
+.game-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--jungle-green);
+}
+
+.count-display,
+.comparison-display {
+  display: flex;
+  gap: 3rem;
+  font-size: 4rem;
+  margin: 2rem;
+  font-weight: 700;
+  color: var(--jungle-green);
+  text-shadow: 2px 2px 0 var(--banana-yellow);
+}
+
+.comparison-display .game-button {
+  padding: 2.5rem 4rem;
+  font-size: 2.5rem;
+}
+
+.score {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  border: 3px solid var(--jungle-green);
+  color: var(--jungle-green);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: var(--button-shadow);
+}
+
+/* Enhanced Counting Game styles */
+.progress-bar {
+  width: 300px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  border: 2px solid var(--jungle-green);
+  margin: 1rem 0;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--leaf-green), var(--bright-green));
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.sound-button {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--jungle-green);
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid var(--jungle-green);
+  box-shadow: var(--button-shadow);
+}
+
+.sound-button:hover {
+  transform: scale(1.2);
+  background: rgba(255, 255, 255, 1);
+  color: var(--bright-green);
+}
+
+.count-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem;
+}
+
+.count-number {
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--jungle-green);
+  text-shadow: 2px 2px 0 var(--banana-yellow);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.count-number.celebrating {
+  animation: bounceCount 0.5s ease-out;
+  transform: scale(1.2);
+  color: var(--accent-color);
+  text-shadow: 3px 3px 0 var(--banana-yellow);
+}
+
+@keyframes bounceCount {
+  0% { transform: scale(0.5); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.game-controls {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.count-btn {
+  background: linear-gradient(145deg, var(--leaf-green), var(--bright-green));
+  border-color: var(--jungle-green);
+  box-shadow: var(--button-shadow);
+  padding: 1.5rem 3rem;
+}
+
+.count-btn:hover {
+  background: linear-gradient(145deg, var(--bright-green), var(--leaf-green));
+  box-shadow: 0 10px 0 var(--jungle-green);
+}
+
+.reset-btn {
+  background: linear-gradient(145deg, var(--banana-yellow), var(--orange));
+  border-color: var(--orange);
+  box-shadow: 0 6px 0 var(--orange);
+  padding: 1.5rem 3rem;
+}
+
+.reset-btn:hover {
+  background: linear-gradient(145deg, var(--orange), var(--banana-yellow));
+  box-shadow: 0 10px 0 var(--orange);
+}
+
+.btn-icon {
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
+}
+
+.btn-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-color);
+  animation: confettiFall 2s ease-out forwards;
+  opacity: 0;
+}
+
+.confetti-piece:nth-child(1) { left: 10%; background: var(--leaf-green); }
+.confetti-piece:nth-child(2) { left: 30%; background: var(--bright-green); }
+.confetti-piece:nth-child(3) { left: 50%; background: var(--accent-color); }
+.confetti-piece:nth-child(4) { left: 70%; background: var(--orange); }
+.confetti-piece:nth-child(5) { left: 90%; background: var(--banana-yellow); }
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.shape-display {
+  width: 200px;
+  height: 200px;
+  margin: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  border-radius: 20px;
+  border: 4px solid var(--jungle-green);
+  box-shadow: var(--button-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-display::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(139, 195, 74, 0.3) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-emoji {
+  font-size: 5rem;
+  z-index: 1;
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.3));
+}
+
+/* option buttons layout */
+.options-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.options-container .game-button {
+  min-width: 180px;
+  padding: 1.5rem 2.5rem;
+  font-size: 1.3rem;
+}
+
+/* additional shapes styling for jungle theme */
+.shape-star {
+  width: 0;
+  height: 0;
+  border-left: 75px solid transparent;
+  border-right: 75px solid transparent;
+  border-bottom: 150px solid var(--banana-yellow);
+  position: relative;
+}
+.shape-star:after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: -75px;
+  width: 0;
+  height: 0;
+  border-left: 75px solid transparent;
+  border-right: 75px solid transparent;
+  border-top: 100px solid var(--banana-yellow);
+}
+
+.shape-heart {
+  background: var(--orange);
+  clip-path: polygon(50% 0%, 61% 15%, 75% 15%, 92% 35%, 100% 60%, 75% 98%, 50% 85%, 25% 98%, 0% 60%, 8% 35%, 25% 15%, 39% 15%);
+}
+
+.shape-circle {
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.shape-square {
+  background: var(--leaf-green);
+}
+
+.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 75px solid transparent;
+  border-right: 75px solid transparent;
+  border-bottom: 150px solid var(--banana-yellow);
+}
+
+.celebrate {
+  animation: pop 0.5s ease-out;
+  display: inline-block;
+  font-size: 2rem;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  .game-container {
+    background: #000000;
+    color: #ffffff;
+  }
+  
+  .game-container::before {
+    background: none;
+  }
+  
+  .home-link {
+    color: #ffffff;
+  }
+  
+  .home-link:hover {
+    color: #ffffff;
+  }
+  
+  .game-button {
+    background: #ffffff;
+    color: #000000;
+    border-color: #000000;
+    box-shadow: 0 6px 0 #000000;
+  }
+  
+  .game-button:hover {
+    background: #cccccc;
+  }
+  
+  .count-display,
+  .comparison-display {
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000000;
+  }
+  
+  .score {
+    background: #ffffff;
+    color: #000000;
+    border-color: #000000;
+  }
+  
+  .shape-display {
+    background: #ffffff;
+    border-color: #000000;
+  }
+  
+  .shape-emoji {
+    filter: drop-shadow(3px 3px 0 #000000);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .celebrate {
+    animation: none;
+  }
+  
+  .game-button {
+    transition: none;
+  }
+  
+  .game-button:hover {
+    transform: none;
+  }
+  
+  .game-button:active {
+    transform: none;
+  }
+  
+  .shape-display::before {
+    animation: none;
+  }
+  
+  @keyframes float {
+    transform: none;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .count-display,
+  .comparison-display {
+    font-size: 3rem;
+    gap: 2rem;
+  }
+  
+  .comparison-display .game-button {
+    padding: 2rem 3rem;
+    font-size: 2rem;
+  }
+  
+  .options-container {
+    gap: 1.5rem;
+  }
+  
+  .options-container .game-button {
+    min-width: 150px;
+    padding: 1.2rem 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .count-display,
+  .comparison-display {
+    font-size: 2.5rem;
+    gap: 1.5rem;
+  }
+  
+  .comparison-display .game-button {
+    padding: 1.5rem 2.5rem;
+    font-size: 1.5rem;
+  }
+  
+  .game-button {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.2rem;
+  }
+  
+  .options-container .game-button {
+    min-width: 120px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+}

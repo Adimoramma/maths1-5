@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Patrick+Hand&display=swap');
+
+:root {
+  --jungle-green: #2d5a27;
+  --leaf-green: #4caf50;
+  --bright-green: #8bc34a;
+  --banana-yellow: #ffd54f;
+  --orange: #ff9800;
+  --brown: #795548;
+  --sky-blue: #87ceeb;
+  --text-color: #2c3e50;
+  --button-shadow: 0 6px 0 var(--jungle-green);
+  --primary-color: #2d5a27;
+  --secondary-color: #8bc34a;
+  --accent-color: #ffd54f;
+  --text-light: #ffffff;
+  --bg-gradient: linear-gradient(135deg, #87ceeb 0%, #e8f5e9 100%);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-hard: 0 6px 0 var(--jungle-green);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Fredoka', cursive;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, #87ceeb 0%, #e8f5e9 100%);
+  color: var(--text-color);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Enhanced Jungle background patterns */
+.jungle-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.vine-left {
+  position: absolute;
+  left: -50px;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 40px,
+    var(--leaf-green) 40px,
+    var(--leaf-green) 45px
+  );
+  opacity: 0.4;
+  animation: sway 8s ease-in-out infinite;
+  transform-origin: top;
+}
+
+.vine-right {
+  position: absolute;
+  right: -50px;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 30px,
+    var(--bright-green) 30px,
+    var(--bright-green) 35px
+  );
+  opacity: 0.4;
+  animation: sway 6s ease-in-out infinite reverse;
+  transform-origin: top;
+}
+
+.leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(76, 175, 80, 0.15) 0px, transparent 60px),
+    radial-gradient(circle at 80% 40%, rgba(139, 195, 74, 0.15) 0px, transparent 60px),
+    radial-gradient(circle at 40% 80%, rgba(45, 90, 39, 0.15) 0px, transparent 60px);
+  animation: floatBackground 20s ease-in-out infinite;
+}
+
+/* Floating elements for jungle atmosphere */
+.jungle-atmosphere {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.floating-leaf {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--leaf-green);
+  border-radius: 0 50% 0 50%;
+  opacity: 0.3;
+  animation: floatLeaf 15s linear infinite;
+}
+
+.floating-leaf:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; transform: rotate(45deg); }
+.floating-leaf:nth-child(2) { top: 20%; left: 90%; animation-delay: 5s; transform: rotate(135deg); }
+.floating-leaf:nth-child(3) { top: 60%; left: 10%; animation-delay: 10s; transform: rotate(225deg); }
+.floating-leaf:nth-child(4) { top: 80%; left: 80%; animation-delay: 2s; transform: rotate(315deg); }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes floatBackground {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+@keyframes floatLeaf {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  :root {
+    --jungle-green: #000000;
+    --leaf-green: #ffffff;
+    --bright-green: #000000;
+    --banana-yellow: #ffffff;
+    --orange: #000000;
+    --brown: #ffffff;
+    --sky-blue: #000000;
+    --text-color: #ffffff;
+    --button-shadow: 0 6px 0 #000000;
+    --primary-color: #000000;
+    --secondary-color: #ffffff;
+    --accent-color: #000000;
+    --text-light: #000000;
+    --bg-gradient: linear-gradient(135deg, #000000 0%, #000000 100%);
+    --card-bg: rgba(255, 255, 255, 1);
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-hard: 0 6px 0 #000000;
+  }
+  
+  body {
+    background: #000000;
+    color: #ffffff;
+  }
+  
+  .floating-leaf {
+    background: #ffffff;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .vine-left, .vine-right, .leaves, .floating-leaf {
+    animation: none !important;
+  }
+}

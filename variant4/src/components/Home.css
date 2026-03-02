@@ -1,0 +1,477 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Confetti celebration */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  border-radius: 50%;
+  animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Header section */
+.header-section {
+  text-align: center;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.title-container {
+  margin-bottom: 1.5rem;
+}
+
+.main-title {
+  font-size: 3.5rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -2px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+  animation: title-glow 2s ease-in-out infinite alternate;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Character row */
+.character-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.character {
+  text-align: center;
+  animation: character-bounce var(--bounce-duration) ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.character:hover {
+  transform: scale(1.1);
+}
+
+.character-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
+}
+
+.character-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Progress section */
+.progress-section {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.progress-card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.progress-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 0 rgba(0,0,0,0.1);
+}
+
+.progress-icon {
+  font-size: 2rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-color);
+  border-radius: 50%;
+  border: 3px solid var(--text-color);
+}
+
+.progress-text {
+  text-align: left;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-color);
+  margin-bottom: 0.25rem;
+}
+
+.progress-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Game grid */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.game-card {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border: none;
+  border-radius: 25px;
+  padding: 2rem;
+  cursor: pointer;
+  box-shadow: 0 10px 0 rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 200px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+.game-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 0 rgba(0,0,0,0.1);
+}
+
+.game-card:active {
+  transform: translateY(-5px) scale(0.95);
+}
+
+/* Game card specific styles */
+.counting-card {
+  border-image: linear-gradient(135deg, var(--counting-color), #2980b9) 1;
+}
+
+.shapes-card {
+  border-image: linear-gradient(135deg, var(--shapes-color), #16a085) 1;
+}
+
+.comparison-card {
+  border-image: linear-gradient(135deg, var(--comparison-color), #c0392b) 1;
+}
+
+.card-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.2));
+  animation: icon-pulse var(--pulse-duration) ease-in-out infinite;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.card-emoji {
+  font-size: 3rem;
+  animation: emoji-float 2s ease-in-out infinite;
+}
+
+/* Settings button */
+.settings-button {
+  background: linear-gradient(135deg, var(--accent-color), #f39c12);
+  border: none;
+  padding: 1.5rem 3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #b36b00;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #8e44ad;
+  position: relative;
+  overflow: hidden;
+}
+
+.settings-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 0 #b36b00;
+}
+
+.settings-button:active {
+  transform: translateY(-2px);
+}
+
+.settings-icon {
+  font-size: 1.5rem;
+}
+
+.settings-text {
+  font-weight: 800;
+}
+
+/* Interactive elements */
+.interactive-elements {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2rem;
+}
+
+.floating-number, .floating-shape, .floating-star {
+  font-size: 3rem;
+  animation: float-up 4s ease-in-out infinite;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
+}
+
+.floating-number { animation-delay: 0s; }
+.floating-shape { animation-delay: 1s; }
+.floating-star { animation-delay: 2s; }
+
+/* Animations */
+@keyframes title-glow {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.02); }
+}
+
+@keyframes character-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+@keyframes icon-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes emoji-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px); opacity: 0.5; }
+  50% { transform: translateY(-20px); opacity: 1; }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  .main-title {
+    background: linear-gradient(135deg, #FF0000, #00FF00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .game-card {
+    background: #FFFFFF;
+    color: #000000;
+    border: 4px solid #000000;
+  }
+  
+  .progress-card {
+    background: #FFFFFF;
+    border: 4px solid #000000;
+  }
+  
+  .settings-button {
+    background: #FFFFFF;
+    color: #000000;
+    border: 4px solid #000000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .confetti-piece {
+    animation: none;
+  }
+  
+  .main-title {
+    animation: none;
+  }
+  
+  .character {
+    animation: none;
+  }
+  
+  .card-icon {
+    animation: none;
+  }
+  
+  .card-emoji {
+    animation: none;
+  }
+  
+  .floating-number, .floating-shape, .floating-star {
+    animation: none;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .character-row {
+    gap: 1rem;
+  }
+  
+  .character-icon {
+    font-size: 2.5rem;
+  }
+  
+  .game-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .game-card {
+    min-height: 180px;
+    padding: 1.5rem;
+  }
+  
+  .card-icon {
+    font-size: 3rem;
+  }
+  
+  .card-title {
+    font-size: 1.2rem;
+  }
+  
+  .card-emoji {
+    font-size: 2.5rem;
+  }
+  
+  .progress-section {
+    gap: 1rem;
+  }
+  
+  .progress-card {
+    min-width: 150px;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .character-icon {
+    font-size: 2rem;
+  }
+  
+  .game-card {
+    min-height: 160px;
+    padding: 1rem;
+  }
+  
+  .card-icon {
+    font-size: 2.5rem;
+  }
+  
+  .card-title {
+    font-size: 1.1rem;
+  }
+  
+  .card-emoji {
+    font-size: 2rem;
+  }
+  
+  .progress-card {
+    min-width: 120px;
+    padding: 0.75rem;
+  }
+  
+  .progress-icon {
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .settings-button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+}

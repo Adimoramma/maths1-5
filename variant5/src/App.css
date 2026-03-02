@@ -1,0 +1,163 @@
+/* CSS Variables for consistent theming */
+:root {
+  /* Bright, child-friendly colors */
+  --primary-color: #FF6B6B; /* Coral red */
+  --secondary-color: #4ECDC4; /* Teal */
+  --accent-color: #FFD93D; /* Sunny yellow */
+  --background-color: #F7FFF7; /* Soft white */
+  --text-color: #2C3E50; /* Dark blue */
+  --button-color: #6BCB77; /* Mint green */
+  --button-hover: #4D9657;
+  --border-radius: 20px;
+  --font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
+}
+
+/* High contrast mode variables */
+@media (prefers-contrast: more) {
+  :root {
+    --primary-color: #FF0000;
+    --secondary-color: #00FFFF;
+    --accent-color: #FFFF00;
+    --background-color: #000000;
+    --text-color: #FFFFFF;
+    --button-color: #00FF00;
+    --button-hover: #00CC00;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Base styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.App {
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background elements */
+.jungle-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vine-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--secondary-color));
+  opacity: 0.3;
+  animation: sway 8s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+.vine-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--primary-color));
+  opacity: 0.3;
+  animation: sway 10s ease-in-out infinite reverse;
+  transform-origin: top right;
+}
+
+.leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(107, 203, 119, 0.3) 0px, transparent 50px),
+    radial-gradient(circle at 80% 30%, rgba(255, 107, 107, 0.3) 0px, transparent 50px),
+    radial-gradient(circle at 40% 70%, rgba(78, 205, 196, 0.3) 0px, transparent 50px),
+    radial-gradient(circle at 60% 80%, rgba(255, 217, 61, 0.3) 0px, transparent 50px);
+  animation: float 15s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Button focus styles for accessibility */
+button:focus {
+  outline: 4px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: more) {
+  .vine-left, .vine-right {
+    opacity: 1;
+  }
+  
+  .leaves {
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(0, 255, 0, 0.5) 0px, transparent 50px),
+      radial-gradient(circle at 80% 30%, rgba(255, 0, 0, 0.5) 0px, transparent 50px),
+      radial-gradient(circle at 40% 70%, rgba(0, 255, 255, 0.5) 0px, transparent 50px),
+      radial-gradient(circle at 60% 80%, rgba(255, 255, 0, 0.5) 0px, transparent 50px);
+  }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .vine-left, .vine-right {
+    display: none;
+  }
+  
+  .leaves {
+    background-size: 200px 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leaves {
+    background-size: 150px 150px;
+  }
+}
