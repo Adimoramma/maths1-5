@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './Game.css';
 
 function playClick() {
@@ -24,7 +24,7 @@ const ComparisonGame = ({ onHome, sound = true, onPlay, onComplete, onCorrect, c
   const [question, setQuestion] = useState('bigger'); // or "smaller"
   const [announcement, setAnnouncement] = useState('');
 
-  const newQuestion = React.useCallback(() => {
+  const newQuestion = useCallback(() => {
     const a = Math.floor(Math.random() * 10) + 1;
     let b = Math.floor(Math.random() * 10) + 1;
     while (b === a) b = Math.floor(Math.random() * 10) + 1;
@@ -44,7 +44,7 @@ const ComparisonGame = ({ onHome, sound = true, onPlay, onComplete, onCorrect, c
     }
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (sound) speak(`Which number is ${question}? Left is ${left}, right is ${right}`);
   }, [left, right, question, sound]);
 
