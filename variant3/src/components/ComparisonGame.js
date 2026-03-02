@@ -24,18 +24,18 @@ const ComparisonGame = ({ onHome, sound = true, onPlay, onComplete, onCorrect, c
   const [question, setQuestion] = useState('bigger'); // or "smaller"
   const [announcement, setAnnouncement] = useState('');
 
-  const newQuestion = () => {
+  const newQuestion = React.useCallback(() => {
     const a = Math.floor(Math.random() * 10) + 1;
     let b = Math.floor(Math.random() * 10) + 1;
     while (b === a) b = Math.floor(Math.random() * 10) + 1;
     setLeft(a);
     setRight(b);
     setQuestion(Math.random() < 0.5 ? 'bigger' : 'smaller');
-  };
-
-  React.useEffect(() => {
-    newQuestion();
   }, []);
+
+  useEffect(() => {
+    newQuestion();
+  }, [newQuestion]);
 
   const speak = (text) => {
     if ('speechSynthesis' in window) {

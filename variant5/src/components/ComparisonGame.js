@@ -24,7 +24,7 @@ const ComparisonGame = ({ onHome, sound = true, onPlay, onComplete, onCorrect, c
   const [announcement, setAnnouncement] = useState('');
   const [showVisuals, setShowVisuals] = useState(false);
 
-  const newQuestion = () => {
+  const newQuestion = React.useCallback(() => {
     const a = Math.floor(Math.random() * 5) + 1; // Numbers 1-5 for young children
     let b = Math.floor(Math.random() * 5) + 1;
     while (b === a) b = Math.floor(Math.random() * 5) + 1;
@@ -32,11 +32,11 @@ const ComparisonGame = ({ onHome, sound = true, onPlay, onComplete, onCorrect, c
     setRight(b);
     setQuestion(Math.random() < 0.5 ? 'bigger' : 'smaller');
     setShowVisuals(false);
-  };
+  }, []);
 
   React.useEffect(() => {
     newQuestion();
-  }, []);
+  }, [newQuestion]);
 
   const speak = (text) => {
     if ('speechSynthesis' in window) {
